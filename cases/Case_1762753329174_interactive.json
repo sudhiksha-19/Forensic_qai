@@ -1,0 +1,10 @@
+[
+  {
+    "suspect": "Jonn",
+    "probability": 15.27,
+    "explanation": [
+      "Based on 1 confirmed evidences: knife.",
+      "Weighted by hybrid forensic inference model."
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "suspect": "Yes",
+    "probability": 25.07,
+    "explanation": [
+      "Based on 2 confirmed evidences: knife, blood.",
+      "Weighted by hybrid forensic inference model."
+    ]
+  },
+  {
+    "suspect": "Victim",
+    "probability": 24.44,
+    "explanation": [
+      "Based on 2 confirmed evidences: knife, blood.",
+      "Weighted by hybrid forensic inference model."
+    ]
+  },
+  {
+    "suspect": "Blood",
+    "probability": 23.39,
+    "explanation": [
+      "Based on 2 confirmed evidences: knife, blood.",
+      "Weighted by hybrid forensic inference model."
+    ]
+  },
+  {
+    "suspect": "Diana",
+    "probability": 17.09,
+    "explanation": [
+      "Based on 2 confirmed evidences: knife, blood.",
+      "Weighted by hybrid forensic inference model."
+    ]
+  }
+]

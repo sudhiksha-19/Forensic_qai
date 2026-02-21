@@ -1,0 +1,4 @@
+suspect,alibi_count,alibi_valid_ratio
+John,1,0.3
+Diana,2,0.9
+Unknown,0,0.0

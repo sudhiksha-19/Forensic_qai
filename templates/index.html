@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quantum Forensic AI</title>
+    <style>
+        body { background: #111; color: #eee; font-family: Arial, sans-serif; text-align: center; }
+        h1 { color: #00e0ff; }
+        .box { background: #222; padding: 20px; border-radius: 10px; display: inline-block; margin-top: 20px; }
+        button { background: #00e0ff; color: #111; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; }
+        button:hover { background: #00b3cc; }
+        #results { margin-top: 30px; text-align: left; display: inline-block; background: #1a1a1a; padding: 20px; border-radius: 10px; }
+        li { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>🔍 Quantum Forensic AI Analyzer</h1>
+
+<form id="uploadForm" enctype="multipart/form-data" class="box">
+    <p><b>Upload these 3 files:</b></p>
+    <input type="file" name="blood_report.csv" required><br><br>
+    <input type="file" name="evidence.csv" required><br><br>
+    <input type="file" name="cctv_summary.csv" required><br><br>
+    <button type="submit">Upload & Analyze</button>
+</form>
+
+<div id="results"></div>
+
+<script>
+    const form = document.getElementById("uploadForm");
+    const output = document.getElementById("results");
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const formData = new FormData();
+        formData.append("blood_report.csv", form.elements["blood_report.csv"].files[0]);
+        formData.append("evidence.csv", form.elements["evidence.csv"].files[0]);
+        formData.append("cctv_summary.csv", form.elements["cctv_summary.csv"].files[0]);
+
+        output.innerHTML = "<p>📂 Uploading and Analyzing...</p>";
+
+        // Step 1: Upload
+        await fetch("/upload", { method: "POST", body: formData });
+
+        // Step 2: Analyze
+        const res = await fetch("/analyze");
+        const data = await res.json();
+
+        if (data.status === "success") {
+            let html = "<h2>👥 Suspect Ranking</h2><ol>";
+            data.results.forEach(item => {
+                html += `<li>
+                    <b>${item.suspect}</b> 
+                    - Probability: <b>${(item.probability * 100).toFixed(2)}%</b>
+                    <br>🧠 Key Evidence: ${item.key_factors.join(", ")}
+                </li>`;
+            });
+            html += "</ol>";
+            output.innerHTML = html;
+        } else {
+            output.innerHTML = "❌ Error: " + data.message;
+        }
+    });
+</script>
+
+</body>
+</html>

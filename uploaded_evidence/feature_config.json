@@ -1,0 +1,13 @@
+{
+  "id_col": "suspect",
+  "label_col": "is_primary_suspect",
+  "feature_cols": [
+    "dna_match_percent",
+    "alibi_count",
+    "alibi_valid_ratio",
+    "timeline_gap_min",
+    "cctv_cameras_seen",
+    "near_crime_camera",
+    "night_time_motion"
+  ]
+}

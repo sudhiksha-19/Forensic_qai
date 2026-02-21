@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forensic AI Results</title>
+</head>
+<body>
+    <h1>📌 AI Suspect Analysis</h1>
+
+    <h3>Most Probable Suspect: {{ top_suspect }}</h3>
+
+    <h2>🧠 Quantum Ranking:</h2>
+    <ul>
+    {% for suspect, score in ranking %}
+        <li>{{ suspect }} : {{ "%.2f"|format(score) }}</li>
+    {% endfor %}
+    </ul>
+
+    <h2>🕵️ Explanation:</h2>
+    <pre>{{ explanation }}</pre>
+
+    <br>
+    <a href="/"><button>⬅ Back</button></a>
+</body>
+</html>
